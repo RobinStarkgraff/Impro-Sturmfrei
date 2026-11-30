@@ -126,6 +126,17 @@
         "ticketUrl": "https://www.eventbrite.de/e/2004005320861",
         "price": 0
       }
+    },
+    {
+      "date": "2027-01-21",
+      "title": "Improv Show in English",
+      "venue": "Pony Bar",
+      "upcoming": {
+        "cover": { "file": "Sturmfrei_2027-01-21.png", "alt": "Gruppenfoto: vier lächelnde Impro-Spieler Arm in Arm vor einem schwarzen Bühnenvorhang, davor in einem dunkelblauen Feld „Pony Bar“ und darunter in einem dunkelroten Feld in großen Lettern „Improv Show“, rechts in einem hellblauen Kreis das Sturmfrei-Logo mit dem Leuchtturm" },
+        "time": "19:00",
+        "ticketUrl": "https://www.eventbrite.de/e/2005626746589",
+        "price": 0
+      }
     }
   ]
 }
