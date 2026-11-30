@@ -343,9 +343,12 @@
    its own shadow: a photo pasted onto a card, one element among several.
    Now it is one of the card's three panels.
 
-   The panel stretches to the card's height, so on a card whose text runs
-   longer than the picture is tall, the extra height is sky rather than a
-   gap — which is exactly what the picture would have left behind before.
+   The panel stretches to the card's height. That used to leave sky above
+   and below the picture on a card whose text runs longer than the picture
+   is tall; with photo posters that sky is a visible band, so the picture
+   now fills the height and gives up a sliver of its sides instead — see
+   .next-show__cover below. Keep anything that must not be cut (a guest's
+   name, the date) a little in from the left and right edges of a cover.
 
    flex-grow: 1 and no max-width: once the panel stands on its own line it
    has to reach both edges, and a max-width would leave it short of them
@@ -356,18 +359,29 @@
   flex: 1 1 clamp(18rem, 38%, 26rem);
   min-width: 0;
   display: grid;
-  align-content: center;
+  /* stretch, not center: the picture's one row takes the panel's whole
+     height, so the cover below can fill it. */
+  align-content: stretch;
   background: var(--sky);
 }
 
 /* The radius, the shadow and the fixed 16:9 box were what made the picture
    an element standing on the card. All three are the panel's job now, and
-   the panel has none of them. --sky does not turn with dark mode, so the
-   seam holds there too: the picture is the same bright thing in both, and
-   on the dark page it reads as the lit half of the card. */
+   the panel has none of them.
+
+   The covers are photo posters now, not the lockup on a --sky ground, so
+   a band of sky above and below the picture is a seam after all — and
+   beside the band, the text panel is often a little taller than the
+   picture is. So the picture fills the panel's height and scales up with
+   it: object-fit: cover, centred, takes the difference off the left and
+   right edges — a few percent at the widths where it happens at all.
+   Where the picture is the taller of the two (and always when the card is
+   stacked) it sets the panel's height itself and nothing is cut. The
+   --sky behind it is only what shows while the file is loading. */
 .next-show__cover {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 
 
@@ -506,22 +520,13 @@
     flex: 1 1 100%;
   }
 
-  /* A panel as wide as the card makes the picture as tall as the card is
-     wide: at the top of this range that is a banner of some five hundred
-     pixels for a logo and a guest's name. So it stops growing at 18rem and
-     the panel keeps the rest.
-
-     object-fit, because height is what gets capped and the width stays at
-     100%: without it the picture would be squeezed rather than scaled.
-     What contain leaves empty is the panel, and the panel is --sky, which
-     is the ground the picture is drawn on — so the letterbox is invisible
-     and the artwork simply sits in the middle of its own sky. Below a card
-     of about 32rem the cap stops applying at all and the picture fills the
-     width again. */
-  .next-show__cover {
-    max-height: 18rem;
-    object-fit: contain;
-  }
+  /* No height cap here: stacked, the picture is as wide as the card and
+     scales up and down with it. There used to be one — 18rem, with
+     object-fit: contain — from when every title image was the lighthouse
+     lockup on a flat --sky ground, so the letterbox it left disappeared
+     into the panel. The covers are photo posters now, on a dark stage
+     curtain, and the same letterbox showed as two bands of blue beside a
+     picture that stopped short of both edges of the card. */
 
   .next-show .stub {
     --stub-day: var(--text-h2);
